@@ -13,5 +13,7 @@ function renderChat() {
             <span class="message-text">${msg.text}</span>
         </div>
     `).join('');
+
+    chatScreenelement.scrollTop = chatScreenelement.scrollHeight
 }
 export {renderChat}
