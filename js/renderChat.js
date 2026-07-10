@@ -1,10 +1,10 @@
 "use strict";
 
-import { sendMessage } from "./sendMessage.js";
+import { sendMessage, getMessage } from "./sendMessage.js";
 import { chatScreenelement } from "./element.js";
 
 function renderChat() {
-    const msgs = sendMessage()
+    const msgs = getMessage()
 
     chatScreenelement.innerHTML = msgs.map(msg => `
         <div class="message-block">

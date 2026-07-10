@@ -2,21 +2,19 @@
 
 import { messageInputElement, userNameElement } from "./element.js";
 
-const map = new Map()
+const messages = new Map()
 
 function sendMessage() {
-    const text = messageInputElement.value
+    const text = messageInputElement.value.trim()
     const msgId = Date.now()
 
     const msgTime = new Date(msgId).toLocaleTimeString("ru-RU")
 
     const currentUserName = userNameElement.value || "Anonim"
 
-    if (!text) {
-        return Array.from(map.values())
-    }
+    if (!text) return
 
-    map.set(msgId ,{
+    messages.set(msgId ,{
         time: msgTime,
         name: currentUserName,
         text: text,
@@ -24,7 +22,10 @@ function sendMessage() {
 
     messageInputElement.value = "";
 
-    return Array.from(map.values())
 }
 
-export {sendMessage}
+function getMessage() {
+    return Array.from(messages.values())
+}
+
+export {sendMessage, getMessage}
