@@ -5,4 +5,7 @@ const messageInputElement = document.querySelector("#messageInput");
 const sendBtnElement = document.querySelector("#sendBtn");
 const userNameElement = document.querySelector("#userName");
 
-export {chatScreenelement, messageInputElement, sendBtnElement, userNameElement}
+const delBtnElement = document.querySelector(".delete-btn")
+const editBtnElement = document.querySelector(".edit-btn")
+
+export {chatScreenelement, messageInputElement, sendBtnElement, userNameElement, delBtnElement, editBtnElement}

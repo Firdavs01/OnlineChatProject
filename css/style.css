@@ -111,3 +111,63 @@ button:active {
 #chatScreen::-webkit-scrollbar-thumb:hover {
     background: #999;
 }
+
+/* Контейнер сообщения */
+.message-block {
+    position: relative;
+    background: #ffffff;
+    border-left: 4px solid #4f8cff;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    word-wrap: break-word;
+}
+
+/* Контейнер кнопок */
+.message-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 6px;
+}
+
+/* Общий стиль кнопок */
+.edit-btn,
+.delete-btn {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all .2s ease;
+}
+
+/* Кнопка редактирования */
+.edit-btn {
+    background: #f0ad4e;
+}
+
+.edit-btn:hover {
+    background: #ec971f;
+    transform: translateY(-2px);
+}
+
+/* Кнопка удаления */
+.delete-btn {
+    background: #dc3545;
+}
+
+.delete-btn:hover {
+    background: #c82333;
+    transform: translateY(-2px);
+}
+
+.edit-btn:active,
+.delete-btn:active {
+    transform: scale(0.95);
+}
+
