@@ -171,3 +171,6 @@ button:active {
     transform: scale(0.95);
 }
 
+.clearChat-btn {
+    margin-top: 10px;
+}

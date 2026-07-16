@@ -76,5 +76,9 @@ function getMessage() {
     return messages
 }
 
+function clearAll() {
+    messages = []
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(messages))
+}
 
-export {sendMessage, getMessage, deleteMessage, editMessage}
+export {sendMessage, getMessage, deleteMessage, editMessage, clearAll}

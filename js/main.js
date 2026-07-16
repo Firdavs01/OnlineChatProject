@@ -1,8 +1,8 @@
 "use strict";
 
-import { sendBtnElement, editBtnElement, delBtnElement, chatScreenelement} from "./element.js";
+import { sendBtnElement, editBtnElement, delBtnElement, chatScreenelement, clearAllBtnElement} from "./element.js";
 import { renderChat } from "./renderChat.js";
-import { deleteMessage, editMessage, getMessage, sendMessage} from "./sendMessage.js";
+import { clearAll, deleteMessage, editMessage, getMessage, sendMessage} from "./sendMessage.js";
 
 renderChat()
 
@@ -28,6 +28,13 @@ chatScreenelement.addEventListener("click", (e) => {
     if (e.target.classList.contains("edit-btn")) {
         const id = e.target.dataset.id
         editMessage(+id)
+        renderChat()
+    }
+})
+
+clearAllBtnElement.addEventListener("click", () => {
+    if (confirm("Do you want delete all messages?")) {
+        clearAll()
         renderChat()
     }
 })
