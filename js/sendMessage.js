@@ -3,6 +3,7 @@
 import { messageInputElement, userNameElement } from "./element.js";
 
 let messages;
+let editingId = null
 
 const STORAGE_KEY = "chat"
 
@@ -26,6 +27,23 @@ function sendMessage() {
 
     if (!text) return
 
+    if (editingId !== null) {
+
+        const message = messages.find(msg => msg.id === editingId)
+
+        if (!message) return
+
+        message.text = text
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(messages))
+
+        editingId = null
+
+        messageInputElement.value = ''
+
+        return
+    }
+
     messages.push({
         id: Date.now(),
         time: msgTime,
@@ -39,17 +57,19 @@ function sendMessage() {
 }
 
 function deleteMessage(id) {
-    console.log("Ищем id:", id);
-
-     messages.forEach(msg => {
-        console.log(msg.id, typeof msg.id);
-     });
-
-    console.log("Тип id:", typeof id);
-    
     messages = messages.filter(msg => msg.id !== id)
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(messages))
+}
+
+function editMessage(id) {
+    const message = messages.find(msg => msg.id === id)
+
+    
+    if (!message) return;
+
+    messageInputElement.value = message.text
+    editingId = id
 }
 
 function getMessage() {
@@ -57,4 +77,4 @@ function getMessage() {
 }
 
 
-export {sendMessage, getMessage, deleteMessage}
+export {sendMessage, getMessage, deleteMessage, editMessage}
